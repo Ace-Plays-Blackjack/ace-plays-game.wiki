@@ -17,4 +17,11 @@ The **Processing** thread performs all card detection processing. This thread al
 
 Similarly, pass by reference is used everywhere in our program, whenever large data structures need to be passed from one method to another.
 This is because the C++ compiler calls the default class copy constructor when passing the class `by value` as a method argument. 
-By explicitly including the pass by reference `&` symbol, we tell the compiler were to look and save some time.
+By explicitly including the pass by reference `&` symbol, we tell the compiler where to look and save some time.
+
+# Avoid re-calling methods or already performed calculations
+* Frequently the `.size()` method is used to create a `for-loop` iterable that depends on the size of an array. If the `.size()` method is called more than once during a processing step, it is first called and stored as an `int` variable to only be calculated once.
+The same approach has been used for many other cases.
+
+* OpenCV methods hide a lot of complexity under the hood. We make sure to only perform them once per processing cycle to reduce processing complexity.
+For example, the `cv::approxPolyDP()` method is called in the `DetectCard::find_cards()` method. The identified corner points of each card for **the entire frame** are stored in the `Card_params` structure to be re-used, instead of re-doing all the same processing a second time within `DetectCard::preprocess_cards()`.
